@@ -78,7 +78,7 @@ gradle/<loader>-26.4.gradle  各加载器共享 Gradle 配置
 .\gradlew.bat --offline --configure-on-demand :mods:entity-ai:fabric-26.4:test
 ```
 
-Fabric 实体智能体仍运行在模型驱动的最小循环原型上；把智能体接到分层核心以及组装 NeoForge / Forge 端是下一步。
+Fabric 实体智能体仍运行在模型驱动的最小循环原型上；把智能体接到分层核心以及组装 NeoForge / Forge 端是下一步。Fabric 的 `/sinecraft-entity-ai gather` 改为收集 16 格内全部非玩家 `LivingEntity` 并让它们直接靠近玩家（不调用模型，旧的 `gather <model>` 仍被接受但忽略模型参数），`status` 会输出直接靠近的实体数量与宿主 tick 的平均、最大、最近耗时（毫秒），用于观察开销。
 
 ## 智能体协作
 

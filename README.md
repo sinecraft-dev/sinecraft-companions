@@ -84,7 +84,8 @@ In Fabric, the prototype registers `/sinecraft-entity-ai`:
 
 ```text
 /sinecraft-entity-ai attach <model-name>   attach to the nearest mob within 16 blocks and let the model drive it
-/sinecraft-entity-ai status                show active sessions
+/sinecraft-entity-ai gather [model-name]   walk every non-player living entity within 16 blocks toward you, no model call
+/sinecraft-entity-ai status                show active sessions and the direct-approach host tick cost
 /sinecraft-entity-ai detach                stop and release control in this dimension
 ```
 
@@ -99,7 +100,7 @@ The Fabric prototype registers 118 demo capabilities in `DemoCapabilityCatalog` 
 - combat: `attack_nearest_hostile`, `attack_type`, `set_target_nearest_hostile`, `clear_target`, `stop_attacking`, `chase_target`, `flee_from_target`, `defend_player`, `set_aggressive`, `flee_from_nearest_hostile`
 - world: `break_block`, `break_block_below/in_front`, `open_door/close_door/toggle_door`, `open/close/toggle_nearest_door`, `press_button`, `toggle_powered_block`, `play_sound`, `spawn_particles`, `spawn_heart/happy_particles`, `break_nearest_logs/leaves`, `extinguish_fire_at`
 
-In Fabric, each attached entity is driven by its own agent (`EntityAgent` + shared `ModelService`); `/sinecraft-entity-ai gather <model>` creates one agent per mob within 16 blocks.
+In Fabric, `attach <model>` drives one nearest mob through its own agent (`EntityAgent` + shared `ModelService`). `gather` collects every non-player `LivingEntity` within 16 blocks and walks each one toward the player directly without a model call; an old `gather <model>` command line is still accepted and the model argument is ignored. `status` prints the direct-approach entity count and the host tick average, max, and last duration in milliseconds so the per-tick cost can be measured.
 
 ### Layered framework core (pure Java)
 
