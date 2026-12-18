@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "dev.sinecraft.companions.entityai.fabric.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"WorldMemoryBrainMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

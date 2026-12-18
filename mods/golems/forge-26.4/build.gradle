@@ -1,0 +1,42 @@
+plugins {
+	id 'java-library'
+	id 'net.minecraftforge.gradle'
+}
+
+ext {
+	mod_id = 'companion_golems'
+	mod_name = 'Companion: golems'
+	mod_description = 'Companion golems mod for Minecraft 26.4.'
+	archives_name = 'companion-golems-forge-26.4'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir '../src/main/java'
+		}
+		resources {
+			srcDir '../src/main/resources'
+		}
+	}
+}
+
+apply from: rootProject.file('gradle/forge-26.4.gradle')
+
+evaluationDependsOn(':mods:entity-ai:forge-26.4')
+
+minecraft {
+	runs {
+		named('client') {
+			mods {
+				sinecraft_entity_ai {
+					source project(':mods:entity-ai:forge-26.4').sourceSets.main
+				}
+			}
+		}
+	}
+}
+
+project(':mods:entity-ai:forge-26.4').configurations.named('runtimeClasspath').configure {
+	resolve()
+}

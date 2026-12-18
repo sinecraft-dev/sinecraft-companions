@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "${mod_name}",
+	"description": "${mod_description}",
+	"authors": [
+		"sinecraft-dev"
+	],
+	"contact": {
+		"homepage": "https://github.com/sinecraft-dev/sinecraft-companions",
+		"sources": "https://github.com/sinecraft-dev/sinecraft-companions",
+		"issues": "https://github.com/sinecraft-dev/sinecraft-companions/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.sinecraft.companions.entityai.fabric.EntityAiFabric"
+		]
+	},
+	"mixins": [
+		"sinecraft-entity-ai.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": ">=0.169.3"
+	}
+}

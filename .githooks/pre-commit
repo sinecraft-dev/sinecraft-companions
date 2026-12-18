@@ -1,0 +1,50 @@
+#!/bin/sh
+# Repository gate: runs before every commit.
+# Enable once per clone: git config core.hooksPath .githooks
+# Rules: .agents/rules/workflow/identity/rule.md
+# A failing gate blocks the commit; a gate that cannot run blocks it too.
+
+set -u
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || {
+    echo "[githooks] not inside a git work tree; run: git config core.hooksPath .githooks" >&2
+    exit 1
+}
+cd "$root" || exit 1
+
+if ! command -v node >/dev/null 2>&1; then
+    echo "[githooks] node is not on PATH, so the identity gate cannot run; commit blocked." >&2
+    echo "[githooks] install Node.js 22 or newer, or commit with --no-verify and record why." >&2
+    exit 1
+fi
+
+run() {
+    if ! node "$@"; then
+        echo "[githooks] gate failed: node $*" >&2
+        echo "[githooks] fix the findings above and commit again; enable once with: git config core.hooksPath .githooks" >&2
+        exit 1
+    fi
+}
+
+run scripts/check-commit-identity.mjs
+
+if [ -f scripts/check-council.mjs ]; then
+    run scripts/check-council.mjs
+fi
+
+if command -v pwsh >/dev/null 2>&1; then
+    runpwsh() {
+        if ! pwsh -NoProfile -File "$1"; then
+            echo "[githooks] gate failed: pwsh -NoProfile -File $1" >&2
+            exit 1
+        fi
+    }
+    if [ -f scripts/check-docs.ps1 ]; then
+        runpwsh scripts/check-docs.ps1
+    fi
+    runpwsh scripts/check-workflow.ps1
+    runpwsh scripts/check-comments.ps1
+else
+    echo "[githooks] pwsh not found: check-workflow and check-comments did not run." >&2
+    echo "[githooks] run them before pushing: pwsh -NoProfile -File scripts/check-workflow.ps1" >&2
+fi

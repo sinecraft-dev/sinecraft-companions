@@ -1,0 +1,64 @@
+// Shared configuration for Forge 26.4 projects.
+// The applying build.gradle must define:
+//   mod_id, mod_name, mod_description, archives_name
+
+apply plugin: 'java-library'
+
+base {
+	archivesName = project.archives_name
+}
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+		}
+		register('client')
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.encoding = 'UTF-8'
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.forge_version}")
+	annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+processResources {
+	def expanded = [
+		version        : project.version.toString(),
+		mod_id         : project.mod_id.toString(),
+		mod_name       : project.mod_name.toString(),
+		mod_description: project.mod_description.toString()
+	]
+	inputs.properties(expanded)
+	filesMatching('META-INF/mods.toml') {
+		expand(expanded)
+	}
+}
+
+tasks.register('run-client') {
+	group = 'minecraft'
+	description = 'Runs the Forge client for this project.'
+	dependsOn 'runClient'
+}
+
+tasks.register('run-forge-client') {
+	group = 'minecraft'
+	description = 'Runs the Forge client for this project; alias of run-client.'
+	dependsOn 'runClient'
+}

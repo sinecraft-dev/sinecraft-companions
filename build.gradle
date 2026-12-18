@@ -1,0 +1,50 @@
+plugins {
+	id 'base'
+	id 'net.fabricmc.fabric-loom' version "${fabric_loom_version}" apply false
+	id 'net.neoforged.moddev' version "${neoforge_moddev_version}" apply false
+	id 'net.minecraftforge.gradle' version "${forge_gradle_version}" apply false
+}
+
+allprojects {
+	group = project.maven_group
+	version = project.mod_version
+}
+
+subprojects {
+	repositories {
+		mavenCentral()
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.encoding = 'UTF-8'
+	}
+
+	tasks.withType(Test).configureEach {
+		useJUnitPlatform()
+		testLogging {
+			events 'passed', 'skipped', 'failed'
+			exceptionFormat = 'full'
+		}
+	}
+}
+
+// The golems client loads entity-ai as well, so it runs every mod in the suite together.
+def allModsClient = [
+	fabric  : ':mods:golems:fabric-26.4:runClient',
+	forge   : ':mods:golems:forge-26.4:runClient',
+	neoforge: ':mods:golems:neoforge-26.4:runClient'
+]
+
+tasks.register('run-client') {
+	group = 'minecraft'
+	description = 'Runs every mod together in the default Fabric client.'
+	dependsOn allModsClient.fabric
+}
+
+['fabric', 'forge', 'neoforge'].each { loader ->
+	tasks.register("run-${loader}-client") {
+		group = 'minecraft'
+		description = "Runs every mod together in the ${loader.capitalize()} client."
+		dependsOn allModsClient[loader]
+	}
+}

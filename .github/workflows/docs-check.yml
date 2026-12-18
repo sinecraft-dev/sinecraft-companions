@@ -1,0 +1,33 @@
+name: docs-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate workflow artifacts
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check-workflow.ps1
+      - name: Validate comments
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check-comments.ps1
+      - name: Validate commit identity
+        shell: pwsh
+        env:
+          IDENTITY_RANGE: ${{ github.event.pull_request.base.sha || github.event.before }}..${{ github.event.pull_request.head.sha || github.event.after }}
+        run: node scripts/check-commit-identity.mjs --range $env:IDENTITY_RANGE

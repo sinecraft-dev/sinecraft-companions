@@ -1,0 +1,49 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDEs
+.idea/
+.eclipse/
+*.iml
+*.ipr
+*.iws
+.vscode/
+bin/
+.classpath
+.project
+.settings/
+
+# Run directories, logs and local runtime configuration
+# run/ already covers the config, mods, saves, logs, and resourcepacks folders inside a run directory
+run/
+logs/
+crash-reports/
+*.log
+saves/
+resourcepacks/
+shaderpacks/
+
+# OS / archives
+.DS_Store
+Thumbs.db
+*.zip
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Secrets / local environment
+.env
+.env.*
+*.pem
+*.p12
+*.jks
+*.key
+secrets.json
+
+# Local git worktrees used for parallel branches
+.agents/worktrees/
+
+# Derived symbol index built by scripts/mcp-symbols.mjs
+.agents/index/

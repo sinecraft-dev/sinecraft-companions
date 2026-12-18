@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原版Goal能力与Harness工具清单对照</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+    header { padding: 28px 40px 18px; background: #fff; border-bottom: 1px solid #d9e2ec; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    .note { color: #52606d; font-size: 14px; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px 40px 40px; }
+    .panel { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 4px 16px rgba(31,41,50,.08); }
+    .panel h2 { margin: 0 0 6px; font-size: 21px; }
+    .panel .sub { margin: 0 0 18px; color: #52606d; font-size: 13px; }
+    .group { margin-bottom: 18px; }
+    .group h3 { margin: 0 0 8px; font-size: 15px; color: #0b6978; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 7px 10px; border-radius: 8px; background: #eef2f5; font-size: 13px; }
+    .goal { border-left: 5px solid #b08900; }
+    .harness { border-left: 5px solid #0b6978; }
+    footer { padding: 18px 40px; color: #52606d; font-size: 13px; }
+    @media (max-width:900px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>原版 Goal 能力 × Harness 工具清单</h1>
+    <div class="note">左：Yarn Goal 子类归纳（非逐实体全量）；右：Harness 建议工具清单，Demo 仅实现 move_to、look_at、wait、stop。</div>
+  </header>
+  <main>
+    <section class="panel goal">
+      <h2>原版 Goal 提供的能力</h2>
+      <p class="sub">Goal = 调度控制器，不是能力工具；不同 Mob 按物种条件注册。</p>
+      <div class="group"><h3>移动与环境</h3><div class="chips"><span class="chip">WanderAround 随机游走</span><span class="chip">FollowOwner/Parent/Mob 跟随</span><span class="chip">MoveToTargetPos 到目标位置</span><span class="chip">Swim 游泳</span><span class="chip">BreatheAir 出水换气</span><span class="chip">AvoidSunlight/EscapeSunlight 避阳光</span><span class="chip">Fly 飞行</span></div></div>
+      <div class="group"><h3>攻击与目标</h3><div class="chips"><span class="chip">MeleeAttack 近战</span><span class="chip">Bow/Projectile/Crossbow 远程</span><span class="chip">PounceAtTarget 扑跳</span><span class="chip">EscapeDanger/FleeEntity 逃跑</span><span class="chip">ActiveTarget 目标选择</span><span class="chip">Revenge 复仇</span></div></div>
+      <div class="group"><h3>玩法与交互</h3><div class="chips"><span class="chip">AnimalMate 繁殖</span><span class="chip">EatGrass/EatBerries 进食</span><span class="chip">BreakDoor 破门</span><span class="chip">DoorInteract 门交互</span><span class="chip">PickupBlock 拾取方块</span><span class="chip">PlaceBlock 放置方块</span><span class="chip">Tempt 引诱</span></div></div>
+      <div class="group"><h3>观察与静止</h3><div class="chips"><span class="chip">LookAround 环顾</span><span class="chip">LookAtEntity 注视</span><span class="chip">Sit 坐下</span><span class="chip">StopAndLookAtEntity 停下注视</span></div></div>
+    </section>
+    <section class="panel harness">
+      <h2>Harness 需要定的工具清单</h2>
+      <p class="sub">Capability 由模组声明，Harness core 只提供接口、沙箱与结果回传。</p>
+      <div class="group"><h3>改变世界的动作工具</h3><div class="chips"><span class="chip">move_to</span><span class="chip">pathfind 寻路</span><span class="chip">jump</span><span class="chip">follow_entity</span><span class="chip">flee</span><span class="chip">patrol</span><span class="chip">attack</span><span class="chip">eat</span><span class="chip">interact</span><span class="chip">harvest</span><span class="chip">place_block</span></div></div>
+      <div class="group"><h3>只提供数据的感知工具</h3><div class="chips"><span class="chip">visual_sense</span><span class="chip">auditory_sense</span><span class="chip">olfactory_sense</span></div></div>
+      <div class="group"><h3>通信与控制</h3><div class="chips"><span class="chip">send_unicast</span><span class="chip">broadcast_area</span><span class="chip">broadcast_relation</span><span class="chip">look_at</span><span class="chip">wait</span><span class="chip">stop 当前动作</span><span class="chip">recall_memory</span><span class="chip">report_state</span></div></div>
+    </section>
+  </main>
+  <footer>关键差异：原版 Goal 自带控制流与物种规则；Harness 把控制交给决策器与记忆，把世界改变交给授权工具，避免两套 AI 并发。</footer>
+</body>
+</html>

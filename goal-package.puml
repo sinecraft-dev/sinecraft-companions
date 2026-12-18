@@ -1,0 +1,31 @@
+@startuml goal-package
+title Vanilla Goal Package (26.4)
+left to right direction
+class Goal
+abstract class DoorInteractGoal
+class JumpGoal
+class MoveToBlockGoal
+class LookAtPlayerGoal
+Goal <|-- DoorInteractGoal
+Goal <|-- JumpGoal
+Goal <|-- MoveToBlockGoal
+Goal <|-- LookAtPlayerGoal
+Goal <|-- AvoidEntityGoal
+Goal <|-- BegGoal
+Goal <|-- BreedGoal
+Goal <|-- BreathAirGoal
+DoorInteractGoal <|-- BreakDoorGoal
+MoveToBlockGoal <|-- CatLieOnBlockGoal
+MoveToBlockGoal <|-- CatSitOnBlockGoal
+JumpGoal <|-- DolphinJumpGoal
+Goal <|-- EatBlockGoal
+Goal <|-- FleeSunGoal
+Goal <|-- FloatGoal
+Goal <|-- FollowFlockLeaderGoal
+Goal <|-- FollowMobGoal
+Goal <|-- FollowOwnerGoal
+Goal <|-- FollowParentGoal
+Goal <|-- FollowPlayerRiddenEntityGoal
+LookAtPlayerGoal <|-- InteractGoal
+Goal <|-- LandOnOwnersShoulderGoal
+@enduml

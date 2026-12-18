@@ -1,0 +1,36 @@
+plugins {
+	id 'java-library'
+	id 'net.fabricmc.fabric-loom'
+}
+
+ext {
+	mod_id = 'companion_golems'
+	mod_name = 'Companion: golems'
+	mod_description = 'Companion golems mod for Minecraft 26.4.'
+	archives_name = 'companion-golems-fabric-26.4'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir '../src/main/java'
+		}
+		resources {
+			srcDir '../src/main/resources'
+		}
+	}
+}
+
+apply from: rootProject.file('gradle/fabric-26.4.gradle')
+
+loom {
+	mods {
+		"sinecraft_entity_ai" {
+			sourceSet 'main', project(':mods:entity-ai:fabric-26.4')
+		}
+	}
+}
+
+tasks.named('runClient') {
+	dependsOn ':mods:entity-ai:fabric-26.4:classes'
+}

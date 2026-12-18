@@ -1,0 +1,59 @@
+// Shared configuration for NeoForge 26.4 projects.
+// The applying build.gradle must define:
+//   mod_id, mod_name, mod_description, archives_name
+
+apply plugin: 'java-library'
+
+base {
+	archivesName = project.archives_name
+}
+
+neoForge {
+	version = project.neoforge_version
+
+	runs {
+		client {
+			client()
+		}
+	}
+
+	mods {
+		"${project.mod_id}" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.encoding = 'UTF-8'
+}
+
+processResources {
+	def expanded = [
+		version        : project.version.toString(),
+		mod_id         : project.mod_id.toString(),
+		mod_name       : project.mod_name.toString(),
+		mod_description: project.mod_description.toString()
+	]
+	inputs.properties(expanded)
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand(expanded)
+	}
+}
+
+tasks.register('run-client') {
+	group = 'minecraft'
+	description = 'Runs the NeoForge client for this project.'
+	dependsOn 'runClient'
+}
+
+tasks.register('run-neoforge-client') {
+	group = 'minecraft'
+	description = 'Runs the NeoForge client for this project; alias of run-client.'
+	dependsOn 'runClient'
+}

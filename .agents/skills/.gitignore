@@ -1,0 +1,3 @@
+# Skill content is tracked; keep local scratch files out.
+*.tmp
+*.bak

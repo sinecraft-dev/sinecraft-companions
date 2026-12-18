@@ -1,0 +1,57 @@
+// Shared configuration for Fabric 26.4 projects.
+// The applying build.gradle must define:
+//   mod_id, mod_name, mod_description, archives_name
+
+apply plugin: 'java-library'
+
+base {
+	archivesName = project.archives_name
+}
+
+loom {
+	mods {
+		"${project.mod_id}" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = java_version as int
+	options.encoding = 'UTF-8'
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def expanded = [
+		version        : project.version.toString(),
+		mod_id         : project.mod_id.toString(),
+		mod_name       : project.mod_name.toString(),
+		mod_description: project.mod_description.toString()
+	]
+	inputs.properties(expanded)
+	filesMatching('fabric.mod.json') {
+		expand(expanded)
+	}
+}
+
+tasks.register('run-client') {
+	group = 'minecraft'
+	description = 'Runs the Fabric client for this project.'
+	dependsOn 'runClient'
+}
+
+tasks.register('run-fabric-client') {
+	group = 'minecraft'
+	description = 'Runs the Fabric client for this project; alias of run-client.'
+	dependsOn 'runClient'
+}

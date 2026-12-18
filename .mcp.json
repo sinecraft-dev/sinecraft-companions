@@ -1,0 +1,14 @@
+{
+	"mcpServers": {
+		"project-symbols": {
+			"type": "stdio",
+			"command": "node",
+			"args": [
+				"E:\\Project\\Minecraft\\sinecraft-companions/scripts/mcp-symbols.mjs"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}

@@ -1,0 +1,25 @@
+plugins {
+	id 'java-library'
+	id 'net.minecraftforge.gradle'
+}
+
+ext {
+	mod_id = 'companion_core'
+	mod_name = 'Companion Core'
+	mod_description = 'Shared companion framework and API. Library mod with no gameplay on its own.'
+	archives_name = 'companion-core-forge-26.4'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir '../src/main/java'
+			srcDir '../src/minecraft/java'
+		}
+		resources {
+			srcDir '../src/main/resources'
+		}
+	}
+}
+
+apply from: rootProject.file('gradle/forge-26.4.gradle')

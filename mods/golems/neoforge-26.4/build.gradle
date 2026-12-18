@@ -1,0 +1,42 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev'
+}
+
+ext {
+	mod_id = 'companion_golems'
+	mod_name = 'Companion: golems'
+	mod_description = 'Companion golems mod for Minecraft 26.4.'
+	archives_name = 'companion-golems-neoforge-26.4'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir '../src/main/java'
+		}
+		resources {
+			srcDir '../src/main/resources'
+		}
+	}
+}
+
+apply from: rootProject.file('gradle/neoforge-26.4.gradle')
+
+evaluationDependsOn(':mods:entity-ai:neoforge-26.4')
+
+neoForge {
+	mods {
+		"sinecraft_entity_ai" {
+			sourceSet project(':mods:entity-ai:neoforge-26.4').sourceSets.main
+		}
+	}
+	runs {
+		client {
+			loadedMods.addAll([
+				mods.named('companion_golems').get(),
+				mods.named('sinecraft_entity_ai').get()
+			])
+		}
+	}
+}

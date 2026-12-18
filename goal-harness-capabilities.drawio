@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" modified="2026-12-18T14:49:00.000Z" agent="豆包" version="26.4" type="device">
+  <diagram name="原版Goal与Harness工具对照" id="goal-harness">
+    <mxGraphModel dx="1400" dy="900" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="原版 Goal 能力 × Harness 工具清单" style="text;html=1;fontSize=26;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="450" y="30" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="goalPanel" value="原版 Goal（调度控制器，非能力工具）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="110" width="620" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="harnessPanel" value="Harness（Capability / Tool：模组声明能力，core只提供接口与沙箱）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="110" width="620" height="720" as="geometry" />
+        </mxCell>
+        <mxCell id="goalMove" value="移动与环境&#10;WanderAround 随机游走｜FollowOwner/Parent/Mob 跟随&#10;MoveToTargetPos｜Swim｜BreatheAir｜避阳光｜Fly" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b08900;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="170" width="540" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="goalAttack" value="攻击与目标&#10;MeleeAttack｜Bow/Projectile/Crossbow 远程&#10;PounceAtTarget｜EscapeDanger/FleeEntity｜ActiveTarget｜Revenge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b08900;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="350" width="540" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="goalPlay" value="玩法与交互&#10;AnimalMate｜EatGrass/EatBerries｜BreakDoor｜DoorInteract&#10;PickupBlock｜PlaceBlock｜Tempt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b08900;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="530" width="540" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="goalLook" value="观察与静止&#10;LookAround｜LookAtEntity｜Sit｜StopAndLookAtEntity" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b08900;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="120" y="690" width="540" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="actTool" value="动作工具（改变世界）&#10;move_to｜pathfind｜jump｜follow_entity｜flee｜patrol&#10;attack｜eat｜interact｜harvest｜place_block" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5f3;strokeColor=#0b6978;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="940" y="170" width="540" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="senseTool" value="感知工具（只提供数据）&#10;visual_sense｜auditory_sense｜olfactory_sense&#10;严格限定范围、频率与开销" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5f3;strokeColor=#0b6978;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="940" y="370" width="540" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="controlTool" value="通信与控制&#10;send_unicast｜broadcast_area｜broadcast_relation&#10;look_at｜wait｜stop 当前动作｜recall_memory｜report_state" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5f3;strokeColor=#0b6978;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="940" y="540" width="540" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="关键差异：原版 Goal 自带控制流与物种规则；Harness 把控制交给决策器与记忆，把世界改变交给授权工具，避免两套 AI 并发。" style="text;html=1;fontSize=14;align=center;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="350" y="820" width="900" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

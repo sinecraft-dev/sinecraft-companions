@@ -1,0 +1,19 @@
+pluginManagement {
+	repositories {
+		maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+		maven { name = 'NeoForged'; url = 'https://maven.neoforged.net/releases/' }
+		maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'sinecraft-companions'
+
+// 两模组结构：实体 AI 框架 entity-ai + 傀儡 golems（golems 依赖 entity-ai）。
+// 旧 follow / patrol / team-assist / goal-extension / animal-transport / animal-flocks / companions-all 已取消。
+['entity-ai', 'golems'].each { mod ->
+	['fabric-26.4', 'neoforge-26.4', 'forge-26.4'].each { loader ->
+		include "mods:${mod}:${loader}"
+	}
+}

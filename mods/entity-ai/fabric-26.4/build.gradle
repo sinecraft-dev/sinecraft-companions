@@ -1,0 +1,39 @@
+plugins {
+	id 'java-library'
+	id 'net.fabricmc.fabric-loom'
+}
+
+ext {
+	mod_id = 'sinecraft_entity_ai'
+	mod_name = 'Sinecraft Entity AI'
+	mod_description = 'Sinecraft entity AI framework for Minecraft 26.4 (minimal model-driven loop prototype).'
+	archives_name = 'sinecraft-entity-ai-fabric-26.4'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir '../src/main/java'
+		}
+		resources {
+			srcDir '../src/main/resources'
+		}
+	}
+	test {
+		java {
+			srcDir '../src/test/java'
+		}
+	}
+}
+
+apply from: rootProject.file('gradle/fabric-26.4.gradle')
+
+dependencies {
+	testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	// Third-party mods mirrored from the manual test instance (MC 26.4 is unobfuscated, no remap needed).
+	fileTree(dir: project.findProperty('entityAiTestModsDir') ?: 'test-mods', include: '*.jar').each { jar ->
+		runtimeOnly files(jar)
+	}
+}
