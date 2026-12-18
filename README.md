@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-Minecraft **26.4** (Fabric / NeoForge / Forge, Java 25) entity AI and golem multi-mod suite. The overall project is `sinecraft-companions`; inside there are only two mods: the entity AI framework `sinecraft-entity-ai` and the golems mod `golems`.
+Minecraft **26.4** (Fabric / NeoForge / Forge, Java 25) entity AI and golem multi-mod suite. The overall project is `sinecraft-companions`; its two built-in mods are the entity AI framework `sinecraft-entity-ai` and the golems mod `golems`. Three standalone mods are managed in the same repository as git submodules: `autoi18n`, `autoupgrade`, and `conflict-resolution`.
 
 ## Modules
 
@@ -12,6 +12,18 @@ Minecraft **26.4** (Fabric / NeoForge / Forge, Java 25) entity AI and golem mult
 | `mods/golems` | `companion_golems` | Golem mod: iron / copper / gold master-servant golems and later golem entity extensions; depends on the entity-ai framework, and does not build its own AI framework inside the mod |
 
 Dependency direction: `golems` depends on `sinecraft-entity-ai`; entity-ai does not depend on golems.
+
+## Submodule mods
+
+Each of these mods keeps its own repository, commit history, and release workflow; this repository pins the commit each one is checked out at.
+
+| Path | Repository | Responsibility |
+| --- | --- | --- |
+| `mods/autoi18n` | [sinecraft-dev/autoi18n](https://github.com/sinecraft-dev/autoi18n) | Client-side runtime i18n for Fabric, NeoForge, and Forge, Minecraft 1.20.1 to 26.4 |
+| `mods/autoupgrade` | [sinecraft-dev/autoupgrade](https://github.com/sinecraft-dev/autoupgrade) | Instance bundle upgrade and AutoModpack-compatible server mod sync |
+| `mods/conflict-resolution` | [sinecraft-dev/ConflictResolution](https://github.com/sinecraft-dev/ConflictResolution) | Conflict Resolution page for the key binds screen |
+
+Clone with `git clone --recurse-submodules`, or run `git submodule update --init --recursive` after cloning. A change inside one of them is committed and pushed in its own repository first, then the new commit is recorded here.
 
 Cancelled (dropped modules and dependencies): `follow`, `patrol`, `team-assist`, `goal-extension`, `animal-transport`, `animal-flocks`, `companions-all`.
 
@@ -34,6 +46,9 @@ mods/entity-ai/              entity AI framework
   src/main/resources         shared resources
   <loader>-26.4/             loader project: entry classes, metadata, platform code
 mods/golems/                 golems mod (same layout)
+mods/autoi18n/               autoi18n submodule, built by its own Gradle build
+mods/autoupgrade/            autoupgrade submodule, built by its own Gradle build
+mods/conflict-resolution/    conflict-resolution submodule, built by its own Gradle build
 gradle/<loader>-26.4.gradle  shared Gradle configuration per loader
 ```
 
@@ -46,7 +61,7 @@ gradle/<loader>-26.4.gradle  shared Gradle configuration per loader
 .\gradlew.bat :mods:golems:fabric-26.4:build
 ```
 
-Artifacts land in each project's `build/libs/`.
+Artifacts land in each project's `build/libs/`. The three submodule mods are not part of this Gradle build; build each one from its own directory with its own `gradlew.bat`.
 
 ## Minimal loop prototype (pure Java)
 

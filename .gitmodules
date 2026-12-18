@@ -1,0 +1,9 @@
+[submodule "mods/autoi18n"]
+	path = mods/autoi18n
+	url = https://github.com/sinecraft-dev/autoi18n.git
+[submodule "mods/autoupgrade"]
+	path = mods/autoupgrade
+	url = https://github.com/sinecraft-dev/autoupgrade.git
+[submodule "mods/conflict-resolution"]
+	path = mods/conflict-resolution
+	url = https://github.com/sinecraft-dev/ConflictResolution.git

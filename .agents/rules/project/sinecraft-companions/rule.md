@@ -15,6 +15,13 @@ Project-owned requirements for sinecraft-companions: domain concepts, business w
 - A domain rule that outgrows one screen splits into a subdirectory with its own `rule.md`.
 - A requirement that only lives in `docs/` or only in chat is not binding on an agent; promote it here.
 
+## Submodules
+
+- Manage `autoi18n`, `autoupgrade`, and `conflict-resolution` as git submodules under `mods\autoi18n`, `mods\autoupgrade`, and `mods\conflict-resolution`; each keeps its own GitHub repository, commit history, build, and release workflow.
+- Commit and push a change to one of them in its own repository first, then commit the updated submodule pointer in this repository.
+- Keep the root Gradle build limited to `entity-ai` and `golems`; a submodule builds with its own Gradle wrapper.
+- Keep the submodule path a plain directory name, and keep the repository URL in `.gitmodules` pointing at the `sinecraft-dev` repository.
+
 ## Loader boundary
 
 - Treat the deobfuscated Minecraft body as one input per loader: Fabric, Forge, and NeoForge each receive their own body through their own toolchain.

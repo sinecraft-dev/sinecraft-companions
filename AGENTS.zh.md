@@ -21,7 +21,7 @@
 docs/       项目文档与图
 gradle/     各加载器共享的 Gradle 脚本
 libs/       旧的 companion-core 模块，待迁移
-mods/       模组项目：目标为 entity-ai 与 golems，另有旧的 follow、patrol、team-assist
+mods/       模组项目：entity-ai 与 golems，以及 autoi18n、autoupgrade、conflict-resolution 三个子模块
 scripts/    辅助脚本
 .github/    技能与指令指针文件
 ```

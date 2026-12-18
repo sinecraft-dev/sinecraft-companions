@@ -253,6 +253,7 @@ File table of the repository: every file outside generated build and run output,
 | `.github\skills` | Skill pointer file pointing at .agents/skills | [link](../../../../.github/skills) |
 | `.github\workflows\docs-check.yml` | CI workflow: workflow, comment, and commit identity checks | [link](../../../../.github/workflows/docs-check.yml) |
 | `.gitignore` | Git ignore patterns | [link](../../../../.gitignore) |
+| `.gitmodules` | Submodule registration for the autoi18n, autoupgrade, and conflict-resolution mod repositories | [link](../../../../.gitmodules) |
 | `.mcp.json` | MCP server registration for the project symbol server | [link](../../../../.mcp.json) |
 | `.vscode\launch.json` | VS Code launch configurations for Fabric and NeoForge client runs | [link](../../../../.vscode/launch.json) |
 | `.vscode\mcp.json` | MCP server registration for the project symbol server | [link](../../../../.vscode/mcp.json) |

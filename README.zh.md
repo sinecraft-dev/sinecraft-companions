@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-Minecraft **26.4**（Fabric / NeoForge / Forge，Java 25）实体 AI 与傀儡多 mod 套件。总工程名 `sinecraft-companions`，内部仅两个模组：实体 AI 框架 `sinecraft-entity-ai` 与傀儡 `golems`。
+Minecraft **26.4**（Fabric / NeoForge / Forge，Java 25）实体 AI 与傀儡多 mod 套件。总工程名 `sinecraft-companions`，内置两个模组：实体 AI 框架 `sinecraft-entity-ai` 与傀儡 `golems`；另有三个独立模组以 git 子模块形式纳入同一仓库管理：`autoi18n`、`autoupgrade` 与 `conflict-resolution`。
 
 ## 模块
 
@@ -12,6 +12,18 @@ Minecraft **26.4**（Fabric / NeoForge / Forge，Java 25）实体 AI 与傀儡�
 | `mods/golems` | `companion_golems` | 傀儡模组：铁 / 铜 / 金主从傀儡与后续傀儡实体扩展；依赖 entity-ai 框架，不在模组内自建 AI 框架 |
 
 依赖方向：`golems` 依赖 `sinecraft-entity-ai`；entity-ai 不依赖 golems。
+
+## 子模块模组
+
+以下模组各自保留独立仓库、提交历史与发布流程，本仓库只固定它们当前检出的提交。
+
+| 路径 | 仓库 | 职责 |
+| --- | --- | --- |
+| `mods/autoi18n` | [sinecraft-dev/autoi18n](https://github.com/sinecraft-dev/autoi18n) | 支持 Fabric、NeoForge、Forge 与 Minecraft 1.20.1 至 26.4 的客户端运行时国际化 |
+| `mods/autoupgrade` | [sinecraft-dev/autoupgrade](https://github.com/sinecraft-dev/autoupgrade) | 实例整合包升级与兼容 AutoModpack 的服务器模组同步 |
+| `mods/conflict-resolution` | [sinecraft-dev/ConflictResolution](https://github.com/sinecraft-dev/ConflictResolution) | 按键绑定界面的冲突解决页面 |
+
+克隆时使用 `git clone --recurse-submodules`，或克隆后执行 `git submodule update --init --recursive`。子模块内的改动先在它自己的仓库提交并推送，再在本仓库记录新提交。
 
 已取消（不再保留模块与依赖）：`follow`、`patrol`、`team-assist`、`goal-extension`、`animal-transport`、`animal-flocks`、`companions-all`。
 
@@ -34,6 +46,9 @@ mods/entity-ai/              实体 AI 框架
   src/main/resources        公共资源
   <loader>-26.4/            加载器项目：入口类、元数据、平台代码
 mods/golems/                傀儡模组（结构同上）
+mods/autoi18n/              autoi18n 子模块，使用自身的 Gradle 构建
+mods/autoupgrade/           autoupgrade 子模块，使用自身的 Gradle 构建
+mods/conflict-resolution/   conflict-resolution 子模块，使用自身的 Gradle 构建
 gradle/<loader>-26.4.gradle  各加载器共享 Gradle 配置
 ```
 
@@ -46,7 +61,7 @@ gradle/<loader>-26.4.gradle  各加载器共享 Gradle 配置
 .\gradlew.bat :mods:golems:fabric-26.4:build
 ```
 
-产物在各自项目 `build/libs/` 下。
+产物在各自项目 `build/libs/` 下。三个子模块模组不属于本 Gradle 构建，需进入各自目录使用各自的 `gradlew.bat` 构建。
 
 ## 分层框架核心（纯 Java）
 

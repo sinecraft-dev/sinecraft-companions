@@ -21,7 +21,7 @@ Applies to the whole repository.
 docs/       project documentation and diagrams
 gradle/     shared per-loader Gradle scripts
 libs/       legacy companion-core module, pending migration
-mods/       mod projects: entity-ai and golems target, legacy follow, patrol, team-assist
+mods/       mod projects: entity-ai and golems, plus the autoi18n, autoupgrade, and conflict-resolution submodules
 scripts/    helper scripts
 .github/    skill and instruction pointer files
 ```

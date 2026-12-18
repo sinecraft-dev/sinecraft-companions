@@ -306,6 +306,9 @@ Directory table of the repository: every directory outside generated build and r
 | `libs\companion-core\src\test\java\dev\sinecraft\companions\core\behavior` | Test package dev.sinecraft.companions.core.behavior |
 | `libs\companion-core\src\test\java\dev\sinecraft\companions\core\world` | Test package dev.sinecraft.companions.core.world |
 | `mods` | Mod projects, one directory per mod |
+| `mods\autoi18n` | AutoI18n submodule: client-side runtime i18n mod |
+| `mods\autoupgrade` | AutoUpgrade submodule: instance bundle upgrade and server mod sync mod |
+| `mods\conflict-resolution` | Conflict Resolution submodule: key binds conflict resolution page |
 | `mods\entity-ai` | Entity AI framework mod: knowledge, memory, orchestration, and behavior capability layers |
 | `mods\entity-ai\fabric-26.4` | Entity Ai Fabric project: entry class, metadata, platform code |
 | `mods\entity-ai\fabric-26.4\src` | Entity Ai shared source set |
