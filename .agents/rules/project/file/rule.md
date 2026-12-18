@@ -14,6 +14,7 @@ File table of the repository: every file outside generated build and run output,
 | `.agents\council\members.md` | Seats represent interests, not permanent agent instances. | [link](../../../../.agents/council/members.md) |
 | `.agents\council\participation.md` | Use this page to submit a suggestion, see how a ballot works, and find where required intent or consent is recorded. | [link](../../../../.agents/council/participation.md) |
 | `.agents\council\records\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/council/records/.gitkeep) |
+| `.agents\council\records\D-001.json` | Proposed council record: route for managing Minecraft multi-version support across the suite | [link](../../../../.agents/council/records/D-001.json) |
 | `.agents\council\records\records.md` | One JSON file per proposal round. | [link](../../../../.agents/council/records/records.md) |
 | `.agents\notes\archived\architecture\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/notes/archived/architecture/.gitkeep) |
 | `.agents\notes\archived\bug-fix\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/notes/archived/bug-fix/.gitkeep) |
@@ -38,6 +39,7 @@ File table of the repository: every file outside generated build and run output,
 | `.agents\notes\proposed\architecture\entity-ai-orchestration-drivers.md` | Proposed decision: one orchestration driver seam with a model driver and a future code or script driver | [link](../../../../.agents/notes/proposed/architecture/entity-ai-orchestration-drivers.md) |
 | `.agents\notes\proposed\architecture\entity-ai-position-data-source.md` | Proposed decision: read position data from an existing replay mod instead of building a replay mod | [link](../../../../.agents/notes/proposed/architecture/entity-ai-position-data-source.md) |
 | `.agents\notes\proposed\architecture\entity-ai-world-memory-storage.md` | Proposed decision: bounded per-entity history stack and chunk query index for World Memory | [link](../../../../.agents/notes/proposed/architecture/entity-ai-world-memory-storage.md) |
+| `.agents\notes\proposed\architecture\multi-version-support.md` | Proposed decision: one suite Minecraft version matrix with per-loader-version build units | [link](../../../../.agents/notes/proposed/architecture/multi-version-support.md) |
 | `.agents\notes\proposed\bug-fix\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/notes/proposed/bug-fix/.gitkeep) |
 | `.agents\notes\proposed\feature\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/notes/proposed/feature/.gitkeep) |
 | `.agents\notes\proposed\process\.gitkeep` | Keeps the empty directory in version control | [link](../../../../.agents/notes/proposed/process/.gitkeep) |

@@ -4,5 +4,6 @@ One JSON file per proposal round. Records follow [the template](../../templates/
 
 | ID | Subject | Status | Record |
 | ---- | ---- | ---- | ---- |
+| D-001 | Route for managing Minecraft multi-version support across the suite | proposed | [D-001.json](D-001.json) |
 
-No decision records yet. An empty register does not imply that the protocol has been exercised.
+Round D-001 is open as proposed; no ballot has been returned yet.

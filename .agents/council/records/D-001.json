@@ -1,0 +1,121 @@
+{
+  "id": "D-001",
+  "status": "proposed",
+  "subject": "Route for managing Minecraft multi-version support across the suite",
+  "task": "T-030",
+  "mandate": "Record how sinecraft-companions manages support for more than one Minecraft version while the three submodule mods already span 1.20.1 through 26.4. The round selects an engineering route only; the target versions and loaders are the owner's choice in C-014, and no code changes before route selection and execution consent.",
+  "supersedes": null,
+  "revision": 1,
+  "chair": "copilot-assistant",
+  "electorate": [
+    {
+      "participant": "owner-duhongzhou",
+      "kind": "human",
+      "seats": ["user value"],
+      "evidence": "Owner chat message, 2026-12-18 23:12 +08:00: the three submodules support many Minecraft versions, the project supports only 26.4, multi-version support management is needed, and a note, council round, and task rows come before implementation"
+    },
+    {
+      "participant": "copilot-assistant",
+      "kind": "agent",
+      "seats": ["architecture"],
+      "evidence": ".agents/notes/proposed/architecture/multi-version-support.md, from reading settings.gradle, gradle.properties, gradle/*-26.4.gradle, and the three submodule build layouts"
+    }
+  ],
+  "excludedSeats": [
+    {
+      "seat": "financial cost",
+      "reason": "No paid service or recurring fee is involved in build-unit layout; Gradle and Minecraft toolchains stay free"
+    },
+    {
+      "seat": "legal and licensing",
+      "reason": "All projects are MIT licensed; no license or distribution-rights change is proposed"
+    },
+    {
+      "seat": "security and privacy",
+      "reason": "No runtime surface, credential, or data flow changes; only build structure and version declarations"
+    },
+    {
+      "seat": "data integrity",
+      "reason": "No save format, database, or stored data changes"
+    },
+    {
+      "seat": "experience and accessibility",
+      "reason": "No in-game interface is added or changed by the management route"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "K1",
+      "requirement": "Keep the loader boundary: classes that import a Minecraft, loader, or Mixin type stay under a loader project; never share one loader's Minecraft body, sources, or caches with another loader",
+      "evidence": ".agents/rules/project/sinecraft-companions/rule.md, section Loader boundary"
+    },
+    {
+      "id": "K2",
+      "requirement": "Keep each submodule repository and its own Gradle build and release workflow; the parent repository only records the pinned commit and the suite matrix",
+      "evidence": ".agents/rules/project/sinecraft-companions/rule.md, section Submodules; .gitmodules"
+    },
+    {
+      "id": "K3",
+      "requirement": "Give every build unit its own artifact, build command, dependency graph, test entry, and release cadence, and record it in the build-unit table once docs/architecture.md exists",
+      "evidence": ".agents/rules/project/unit/rule.md, sections Definition, Registry, Review; task T-014"
+    },
+    {
+      "id": "K4",
+      "requirement": "Use loader-valid mod ids without hyphens and ASCII English directory and file names",
+      "evidence": ".agents/rules/project/sinecraft-companions/rule.md, section Loader boundary; AGENTS.md, Standing rules"
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "route": "Per-loader-version build units driven by one declared version matrix: keep mods/<mod>/<loader>-<mc> as the unit directory, add gradle/<loader>-<mc>.gradle and per-version properties, let settings.gradle include the matrix entries, and move version-divergent client code into adapter source sets only when code actually differs",
+      "benefits": "Matches the existing entity-ai and golems layout and the loader boundary rule, one artifact per loader and version, each unit builds and tests alone, IDE run configurations stay explicit per unit",
+      "costs": "One directory and Gradle script per loader-version combination for entity-ai and golems, plus version constants repeated in gradle.properties and settings.gradle",
+      "risks": "Directory count and Gradle configuration time grow with the matrix; without a matrix generator the four lists (settings, properties, run configs, docs) can drift",
+      "eligible": true,
+      "constraintEvidence": "K1 holds because every Minecraft-importing class stays in its own <loader>-<mc> project and mods/<mod>/src stays loader-free; K2 holds because submodules keep own builds and only supply matrix rows; K3 holds because each <loader>-<mc> project is its own unit; K4 holds because directory names stay ASCII and mod ids unchanged",
+      "validation": "Run the build and test task of one 26.4 unit and one newly added version unit separately; confirm mods/<mod>/src has zero Minecraft imports; confirm the matrix list matches settings.gradle, gradle.properties, and the run configurations"
+    },
+    {
+      "id": "B",
+      "route": "One version-parameterized build per mod and loader in the conflict-resolution style: a single Gradle project per loader reads -Pminecraft=<mc>, switches version source sets, and CI loops over an mc_versions property",
+      "benefits": "Fewer directories and one build script per mod and loader; adding a version mostly means adding property rows and a source-set variant",
+      "costs": "Version source sets need a convention such as src/version/<variant>/java; IDE import and run configurations need a selected property; the mods/<mod>/<loader>-<mc> path convention in the project rule must be amended",
+      "risks": "One project carries several versions and version-specific imports leak into shared code more easily; the loader boundary path wording must change in the same decision",
+      "eligible": true,
+      "constraintEvidence": "K1 holds only if version-specific sources stay in separate source sets compiled against that version's own Minecraft body with no body shared across loaders; K2 holds because submodules keep own builds; K3 holds because each property value produces a distinct unit artifact; K4 holds with ASCII variant names",
+      "validation": "Build and test one Minecraft version per property value, confirm the selected source set compiles only against that version's body, and check one Gradle invocation produces distinct artifacts per mc value"
+    },
+    {
+      "id": "C",
+      "route": "Register only the submodules' supported version matrix in a suite document and keep entity-ai and golems on Minecraft 26.4 alone, with no new build units",
+      "benefits": "No Gradle restructuring cost; the suite has one readable record of what the submodules support today",
+      "costs": "The built-in mods still support only 26.4, so the suite has no common multi-version baseline; adopting a new Minecraft version for entity-ai or golems later repeats this decision",
+      "risks": "The registry drifts when a submodule changes its matrix unless a check links the registry to the submodule build files",
+      "eligible": true,
+      "constraintEvidence": "K1 to K4 already hold because nothing in the build or rule structure changes",
+      "validation": "Review the suite matrix against the three submodule build files and publish workflows; confirm no parent build unit was added"
+    }
+  ],
+  "suggestions": [
+    {
+      "author": "owner-duhongzhou",
+      "text": "The three submodules support many Minecraft versions while this project supports only 26.4; manage multi-version support, and first record a note, convene a decision council, and schedule tasks instead of implementing",
+      "evidence": "Owner chat message, 2026-12-18 23:12 +08:00",
+      "response": "adopted as the round mandate: opened proposed round D-001, wrote proposed note multi-version-support.md, opened C-014 for the target version scope, and scheduled T-030 to T-032; no implementation is authorized"
+    }
+  ],
+  "ballots": [],
+  "selected": null,
+  "alternatives": [],
+  "execution": {
+    "authorized": false,
+    "evidence": "",
+    "pending": [
+      "Owner answer to C-014: which Minecraft versions and loaders each mod must cover",
+      "At least one more actual participant before voting can reach the three-participant minimum",
+      "Owner execution authorization after the council selects a route"
+    ]
+  },
+  "reviewTrigger": "Open voting once at least three actual participants are appointed and C-014 gives the target versions; start a new revision if a submodule adds or drops a supported Minecraft version or loader"
+}

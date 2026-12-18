@@ -16,7 +16,7 @@ Entry for consequential route decisions. Use [participation](participation.md) t
 
 ## Current state
 
-The protocol is defined; no council round has been recorded yet. The member registry is a pool of interests, not a set of running agents.
+Round [D-001](records/D-001.json) on Minecraft multi-version support is open as proposed; no ballot has been returned yet. The member registry is a pool of interests, not a set of running agents.
 
 ## Source of truth
 
